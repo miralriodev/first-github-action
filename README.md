@@ -12,7 +12,7 @@ This project is a simple landing page built to demonstrate a CI/CD pipeline usin
 
 ## GitHub Pages
 
-The live version of this landing page is available at: [GitHub Pages Link](<miralriodev.github.io.first-github-action>)
+The live version of this landing page is available at: [GitHub Pages Link](https://miralriodev.github.io/first-github-action/)
 
 ## Repository
 
