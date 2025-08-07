@@ -6,14 +6,14 @@ This project is a simple landing page built to demonstrate a CI/CD pipeline usin
 
 1. Clone the repository:
    ```bash
-   git clone <repository-url>
+   git clone <https://github.com/miralriodev/first-github-action.com/miralriodev/first-github-action.git>
    ```
 2. Open the `index.html` file in your browser.
 
 ## GitHub Pages
 
-The live version of this landing page is available at: [GitHub Pages Link](<github-pages-link>)
+The live version of this landing page is available at: [GitHub Pages Link](<miralriodev.github.io.first-github-action>)
 
 ## Repository
 
-The source code for this project is available at: [GitHub Repository Link](<github-repo-link>)
+The source code for this project is available at: [GitHub Repository Link](<https://github.com/miralriodev/first-github-action>)
