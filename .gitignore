@@ -1,0 +1,66 @@
+# Archivos temporales de LaTeX
+*.aux
+*.lof
+*.log
+*.lot
+*.fls
+*.out
+*.toc
+*.fmt
+*.fot
+*.cb
+*.cb2
+.*.lb
+
+# Archivos intermedios de LaTeX
+*.dvi
+*.xdv
+*-converted-to.*
+
+# Archivos generados por pdfTeX
+*.pdf
+
+# Archivos de bibliografía generados
+*.bbl
+*.bcf
+*.blg
+*-blx.aux
+*-blx.bib
+*.run.xml
+
+# Archivos generados por BibTeX
+*.bbl
+*.blg
+
+# Archivos generados por glossaries
+*.acn
+*.acr
+*.glg
+*.glo
+*.gls
+*.glsdefs
+*.lzo
+*.lzs
+
+# Archivos generados por makeindex
+*.idx
+*.ilg
+*.ind
+
+# Archivos generados por listings
+*.lol
+
+# Archivos de respaldo
+*~
+*.bak
+*.swp
+
+# Directorios generados
+/auto/
+
+# Ignorar directorio doc
+/doc/
+
+# Excepciones
+# Descomentar si quieres incluir el PDF final en el repositorio
+# !main.pdf

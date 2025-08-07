@@ -2,16 +2,44 @@
 \usepackage[utf8]{inputenc}
 \usepackage{hyperref}
 \usepackage{graphicx}
+\usepackage{titling}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{natbib}
+\usepackage{url}
 
-\title{Implementación de Landing Page con CI/CD de GitHub}
-\author{Your Name}
+% Configuración de la portada institucional
+\definecolor{institucional}{RGB}{0, 59, 111} % Color institucional (azul oscuro)
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\textcolor{institucional}{Tecnológico Nacional de México}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{1pt}
+\renewcommand{\footrulewidth}{1pt}
+
+% Configuración del título y autor
+\title{\textcolor{institucional}{\Large TECNOLÓGICO NACIONAL DE MÉXICO}\\[0.5cm]
+\textcolor{institucional}{\large Instituto Tecnológico de [Ciudad]}\\[2cm]
+{\LARGE \textbf{Implementación de Landing Page con CI/CD de GitHub}}\\[0.5cm]
+{\large Trabajo Documental}\\[2cm]
+}
+
+\author{\textbf{Presenta:}\\Hugo Alberto Miralrio Espinoza\\\textbf{Número de Control:} [Tu Número]\\[1cm]
+\textbf{Materia:} [Nombre de la Materia]\\\textbf{Docente:} [Nombre del Docente]}
+
 \date{\today}
 
 \begin{document}
 
+% Portada personalizada
+\begin{titlepage}
 \maketitle
+\thispagestyle{empty}
+\end{titlepage}
 
 \tableofcontents
+\thispagestyle{fancy}
 
 \newpage
 
@@ -32,26 +60,299 @@ En este documento se detallan los pasos para la implementación de una página d
     \item \textbf{YAML:} Un lenguaje de serialización de datos legible por humanos que se utiliza a menudo para archivos de configuración.
 \end{itemize}
 
-Plataformas que permiten versionar código: GitHub, GitLab, Bitbucket.
+\subsection{Plataformas de Versionamiento de Código}
 
-La importancia del versionamiento de código en el desarrollo de software es crucial para mantener un historial de cambios, colaborar en equipo de manera eficiente y poder revertir a versiones anteriores en caso de errores.
+Existen diversas plataformas que permiten versionar código, cada una con características particulares:
+
+\begin{itemize}
+    \item \textbf{GitHub:} La plataforma más popular para el alojamiento de repositorios Git, propiedad de Microsoft. Ofrece funcionalidades como Issues, Pull Requests, Actions (CI/CD), y Pages para el despliegue de sitios estáticos.
+    \item \textbf{GitLab:} Una alternativa completa a GitHub que incluye CI/CD integrado, gestión de proyectos, y puede ser alojado en servidores propios (self-hosted).
+    \item \textbf{Bitbucket:} Desarrollado por Atlassian, se integra perfectamente con otras herramientas como Jira y Confluence. Ofrece repositorios privados gratuitos para equipos pequeños.
+    \item \textbf{Azure DevOps:} Solución de Microsoft que combina control de versiones, CI/CD, gestión de proyectos y pruebas automatizadas.
+    \item \textbf{SourceForge:} Una de las plataformas más antiguas para el alojamiento de proyectos de código abierto.
+\end{itemize}
+
+\subsection{Importancia del Versionamiento en el Desarrollo Real}
+
+El versionamiento de código es fundamental en el desarrollo de software profesional por múltiples razones:
+
+\begin{itemize}
+    \item \textbf{Historial de cambios:} Permite rastrear quién hizo qué cambios, cuándo y por qué, facilitando la comprensión de la evolución del código.
+    \item \textbf{Colaboración:} Posibilita que múltiples desarrolladores trabajen simultáneamente en el mismo proyecto sin interferir entre sí.
+    \item \textbf{Recuperación ante errores:} Permite revertir a versiones anteriores cuando se introducen errores o problemas en el código.
+    \item \textbf{Ramificación (Branching):} Facilita el desarrollo de nuevas características o correcciones de errores en ramas separadas sin afectar al código principal.
+    \item \textbf{Revisión de código:} Mediante pull requests o merge requests, permite la revisión del código por parte de otros desarrolladores antes de integrarlo.
+    \item \textbf{Trazabilidad:} Vincula los cambios de código con tareas, historias de usuario o tickets de errores en sistemas de gestión de proyectos.
+    \item \textbf{Despliegue continuo:} Sirve como base para implementar flujos de CI/CD que automatizan pruebas y despliegues.
+    \item \textbf{Respaldo:} Actúa como un sistema de respaldo distribuido del código fuente.
+    \item \textbf{Documentación:} Los mensajes de commit y la documentación asociada sirven como registro histórico de decisiones y cambios.
+\end{itemize}
+
+En entornos profesionales, el versionamiento de código no es opcional sino un requisito fundamental para garantizar la calidad, mantenibilidad y escalabilidad de los proyectos de software.
 
 \section{Contenido}
 
-Aquí se describirán los pasos para implementar la Landing Page con CI/CD.
+A continuación, se describen los pasos detallados para implementar una Landing Page con CI/CD utilizando GitHub Actions.
 
 \subsection{Paso 1: Crear el repositorio en GitHub}
 
+El primer paso es crear un repositorio en GitHub para alojar nuestro código:
+
+\begin{enumerate}
+    \item Iniciar sesión en GitHub (https://github.com/).
+    \item Hacer clic en el botón "New" o "Nuevo" para crear un nuevo repositorio.
+    \item Asignar un nombre descriptivo al repositorio, por ejemplo: "landing-page-project".
+    \item Añadir una descripción opcional del proyecto.
+    \item Seleccionar la visibilidad del repositorio (público o privado).
+    \item Marcar la opción "Initialize this repository with a README" para inicializar el repositorio con un archivo README.
+    \item Hacer clic en "Create repository" o "Crear repositorio".
+\end{enumerate}
+
+Una vez creado el repositorio, podemos clonarlo en nuestro equipo local utilizando el siguiente comando:
+
+\begin{verbatim}
+git clone https://github.com/username/landing-page-project.git
+\end{verbatim}
+
+Donde "username" debe ser reemplazado por nuestro nombre de usuario de GitHub.
+
 \subsection{Paso 2: Crear la Landing Page}
+
+Para crear nuestra Landing Page, seguiremos estos pasos:
+
+\begin{enumerate}
+    \item Crear la estructura básica de directorios:
+    \begin{verbatim}
+landing-page-project/
+├── src/
+│   ├── index.html
+│   └── style.css
+├── .github/
+│   └── workflows/
+└── README.md
+    \end{verbatim}
+    
+    \item Crear el archivo HTML básico (src/index.html):
+    \begin{verbatim}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Landing Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Bienvenido a Mi Landing Page</h1>
+    </header>
+    <main>
+        <section>
+            <h2>Acerca de este proyecto</h2>
+            <p>Esta es una landing page implementada con CI/CD utilizando GitHub Actions.</p>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 Mi Proyecto</p>
+    </footer>
+</body>
+</html>
+    \end{verbatim}
+    
+    \item Crear el archivo CSS básico (src/style.css):
+    \begin{verbatim}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    padding: 40px 0;
+    background-color: #f4f4f4;
+    margin-bottom: 20px;
+}
+
+h1 {
+    color: #333;
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px 0;
+    background-color: #f4f4f4;
+    margin-top: 20px;
+}
+    \end{verbatim}
+    
+    \item Actualizar el archivo README.md con información sobre el proyecto:
+    \begin{verbatim}
+# Landing Page Project
+
+Este proyecto implementa una landing page estática utilizando CI/CD con GitHub Actions.
+
+## Características
+
+- HTML y CSS básico
+- Despliegue automático con GitHub Actions
+- Alojamiento en GitHub Pages
+
+## Cómo funciona
+
+Cada vez que se realiza un push al repositorio, GitHub Actions construye y despliega
+automáticamente la página en GitHub Pages.
+    \end{verbatim}
+\end{enumerate}
 
 \subsection{Paso 3: Configurar GitHub Actions para CI/CD}
 
+GitHub Actions nos permite automatizar el flujo de trabajo de integración continua y despliegue continuo. Para configurarlo, seguiremos estos pasos:
+
+\begin{enumerate}
+    \item Crear el directorio ".github/workflows" si no existe:
+    \begin{verbatim}
+mkdir -p .github/workflows
+    \end{verbatim}
+    
+    \item Crear el archivo de configuración del flujo de trabajo (deploy.yml):
+    \begin{verbatim}
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./src
+    \end{verbatim}
+    
+    Este archivo de configuración define un flujo de trabajo que se ejecutará cada vez que se realice un push a la rama principal (main) o manualmente a través de la interfaz de GitHub. El flujo de trabajo realiza las siguientes acciones:
+    \begin{itemize}
+        \item Verifica el código del repositorio.
+        \item Despliega el contenido del directorio "src" en GitHub Pages utilizando la acción "peaceiris/actions-gh-pages".
+    \end{itemize}
+\end{enumerate}
+
+Es importante destacar que necesitamos configurar los permisos correctos para que el flujo de trabajo pueda escribir en el repositorio. En este caso, hemos añadido `permissions: contents: write` para permitir que la acción cree y actualice la rama gh-pages.
+
 \subsection{Paso 4: Desplegar en GitHub Pages}
+
+Una vez configurado GitHub Actions, el despliegue en GitHub Pages se realizará automáticamente cada vez que se realice un push al repositorio. Sin embargo, debemos asegurarnos de que GitHub Pages esté correctamente configurado:
+
+\begin{enumerate}
+    \item Ir a la página de configuración del repositorio en GitHub (Settings).
+    \item Desplazarse hasta la sección "Pages".
+    \item En "Source", seleccionar "Deploy from a branch".
+    \item En "Branch", seleccionar "gh-pages" y "/root" como directorio.
+    \item Hacer clic en "Save" o "Guardar".
+\end{enumerate}
+
+Después de configurar GitHub Pages, nuestro sitio estará disponible en la URL:\\https://username.github.io/landing-page-project/
+
+Donde "username" debe ser reemplazado por nuestro nombre de usuario de GitHub.
+
+\subsection{Paso 5: Verificar el despliegue}
+
+Para verificar que nuestro flujo de CI/CD funciona correctamente, podemos seguir estos pasos:
+
+\begin{enumerate}
+    \item Realizar un cambio en el código (por ejemplo, modificar el archivo index.html).
+    \item Confirmar y enviar los cambios al repositorio:
+    \begin{verbatim}
+git add .
+git commit -m "Actualizar landing page"
+git push origin main
+    \end{verbatim}
+    \item Ir a la pestaña "Actions" en GitHub para ver el progreso del flujo de trabajo.
+    \item Una vez completado el flujo de trabajo, visitar la URL de GitHub Pages para verificar que los cambios se han aplicado correctamente.
+\end{enumerate}
+
+\subsection{Solución de problemas comunes}
+
+A continuación, se presentan algunos problemas comunes que pueden surgir durante la implementación y cómo solucionarlos:
+
+\begin{itemize}
+    \item \textbf{Error 403 al desplegar}: Este error puede ocurrir si el token de GitHub no tiene los permisos necesarios. Asegúrate de añadir `permissions: contents: write` en el archivo de flujo de trabajo.
+    
+    \item \textbf{La página no se actualiza después de un push}: Puede haber un retraso en la actualización de GitHub Pages. Espera unos minutos y verifica la pestaña "Actions" para asegurarte de que el flujo de trabajo se ha completado correctamente.
+    
+    \item \textbf{Errores en el flujo de trabajo}: Verifica los registros en la pestaña "Actions" para identificar y solucionar cualquier error en el flujo de trabajo.
+\end{itemize}
 
 \section{Enlaces}
 
-\href{<github-repo-link>}{Link al repositorio de GitHub}
+\href{https://github.com/miralriodev/first-github-action}{Link al repositorio de GitHub}
 
-\href{<github-pages-link>}{Link a GitHub Pages}
+\href{https://miralriodev.github.io/first-github-action/}{Link a GitHub Pages}
+
+\section{Conclusiones}
+
+La implementación de una Landing Page con CI/CD utilizando GitHub Actions ofrece numerosas ventajas:
+
+\begin{itemize}
+    \item \textbf{Automatización del despliegue}: Cada vez que se realiza un cambio en el código, el sitio se actualiza automáticamente sin intervención manual.
+    \item \textbf{Control de versiones}: GitHub proporciona un sistema de control de versiones robusto que permite rastrear todos los cambios realizados en el proyecto.
+    \item \textbf{Colaboración}: Facilita la colaboración entre múltiples desarrolladores, permitiendo trabajar en diferentes características simultáneamente.
+    \item \textbf{Alojamiento gratuito}: GitHub Pages ofrece alojamiento gratuito para sitios web estáticos, lo que reduce los costos de implementación.
+    \item \textbf{Seguridad}: El uso de GitHub Actions proporciona un entorno seguro para la implementación, con control de acceso y secretos protegidos.
+\end{itemize}
+
+En este documento, hemos aprendido a crear un repositorio en GitHub, desarrollar una Landing Page básica, configurar GitHub Actions para CI/CD y desplegar el sitio en GitHub Pages. Estos conocimientos proporcionan una base sólida para implementar proyectos web más complejos utilizando las mismas tecnologías y principios.
+
+La integración continua y el despliegue continuo son prácticas fundamentales en el desarrollo de software moderno, y GitHub Actions proporciona una forma accesible y potente de implementar estas prácticas incluso en proyectos pequeños como una Landing Page.
+
+\section{Bibliografía}
+
+\begin{thebibliography}{9}
+
+\bibitem{github}
+GitHub Documentation (2023). \emph{GitHub Actions}.
+\url{https://docs.github.com/es/actions}
+
+\bibitem{githubpages}
+GitHub Documentation (2023). \emph{GitHub Pages}.
+\url{https://docs.github.com/es/pages}
+
+\bibitem{cicd}
+Fowler, M. (2006). \emph{Continuous Integration}.
+\url{https://martinfowler.com/articles/continuousIntegration.html}
+
+\bibitem{staticsite}
+Jamstack (2023). \emph{What is Jamstack?}.
+\url{https://jamstack.org/what-is-jamstack/}
+
+\bibitem{git}
+Chacon, S. y Straub, B. (2014). \emph{Pro Git}. Apress.
+\url{https://git-scm.com/book/es/v2}
+
+\end{thebibliography}
 
 \end{document}
